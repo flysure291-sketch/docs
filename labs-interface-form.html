@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labs Interface Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .menu {
+            background-color: #2c3e50;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .menu-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-success {
+            background-color: #27ae60;
+        }
+
+        .btn-success:hover {
+            background-color: #229954;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .content-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+        }
+
+        .form-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .interface-list {
+            margin-top: 20px;
+        }
+
+        .interface-item {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .interface-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .add-more-btn {
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .add-more-btn:hover {
+            background-color: #138496;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Menu -->
+        <div class="menu">
+            <div class="menu-buttons">
+                <button class="btn" onclick="showAddInterface()">Add Interface</button>
+                <button class="btn" onclick="showViewInterface()">View Interface</button>
+            </div>
+        </div>
+
+        <!-- Add Interface Form -->
+        <div id="addInterfaceSection" class="content-section hidden">
+            <h2>Labs Interface Request Form</h2>
+            <form id="interfaceForm">
+                <!-- Section 1: Practice Information -->
+                <div class="form-section">
+                    <h3>Section 1: Practice Information</h3>
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="dateRequested">Date Requested *</label>
+                                <input type="date" id="dateRequested" name="dateRequested" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="salesRep">Sales Rep(s) *</label>
+                                <select id="salesRep" name="salesRep" required>
+                                    <option value="">Select Sales Rep</option>
+                                    <option value="John Smith">John Smith</option>
+                                    <option value="Jane Doe">Jane Doe</option>
+                                    <option value="Mike Johnson">Mike Johnson</option>
+                                    <option value="Sarah Wilson">Sarah Wilson</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="practicesContainer">
+                        <div class="practice-group">
+                            <div class="row">
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label for="practiceName1">Practice Name (MUST BE IN VENTAS) *</label>
+                                        <select id="practiceName1" name="practiceName1" onchange="populateAddress(1)" required>
+                                            <option value="">Select Practice</option>
+                                            <option value="Central Medical Center">Central Medical Center</option>
+                                            <option value="Westside Health Clinic">Westside Health Clinic</option>
+                                            <option value="Downtown Family Practice">Downtown Family Practice</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label for="practiceAddress1">Practice Address</label>
+                                        <select id="practiceAddress1" name="practiceAddress1" disabled>
+                                            <option value="">Select Practice First</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="add-more-btn" onclick="addPractice()" id="addPracticeBtn">Add Another Practice</button>
+                    
+                    <div class="form-group">
+                        <label for="practiceComments">Comments</label>
+                        <textarea id="practiceComments" name="practiceComments" placeholder="Enter any additional comments..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 2: Client Contact Information -->
+                <div class="form-section">
+                    <h3>Section 2: Client Contact Information</h3>
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="clientName">Name *</label>
+                                <input type="text" id="clientName" name="clientName" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="clientEmail">Email *</label>
+                                <input type="email" id="clientEmail" name="clientEmail" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="clientPhone">Phone *</label>
+                                <input type="tel" id="clientPhone" name="clientPhone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="clientComments">Comments</label>
+                                <textarea id="clientComments" name="clientComments"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: IT Personnel (Client) -->
+                <div class="form-section">
+                    <h3>Section 3: IT Personnel (Client)</h3>
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="itName">Name</label>
+                                <input type="text" id="itName" name="itName">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="itEmail">Email</label>
+                                <input type="email" id="itEmail" name="itEmail">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="itPhone">Phone</label>
+                                <input type="tel" id="itPhone" name="itPhone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="itComments">Comments</label>
+                                <textarea id="itComments" name="itComments"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: EMR Details -->
+                <div class="form-section">
+                    <h3>Section 4: EMR Details</h3>
+                    <div class="form-group">
+                        <label for="emrName">EMR Name *</label>
+                        <input type="text" id="emrName" name="emrName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emrContact">EMR Direct Contact Information</label>
+                        <textarea id="emrContact" name="emrContact"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="interfaceVendor">Interface Vendor Name & Contact Details</label>
+                        <textarea id="interfaceVendor" name="interfaceVendor"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="emrComments">Comments</label>
+                        <textarea id="emrComments" name="emrComments"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 5: Lab Interface Information -->
+                <div class="form-section">
+                    <h3>Section 5: Lab Interface Information</h3>
+                    <div class="form-group">
+                        <label>Is the client currently sending to Genesis Labs?</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="genesisYes" name="genesisLabs" value="yes">
+                            <label for="genesisYes">Yes</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="genesisNo" name="genesisLabs" value="no">
+                            <label for="genesisNo">No</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="genesisOther">Other (specify)</label>
+                            <input type="text" id="genesisOther" name="genesisOther">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sampleTypes">Type of Samples Being Sent</label>
+                        <input type="text" id="sampleTypes" name="sampleTypes" placeholder="UTI, Urinalysis, Urine Microscopy, Pathology">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Interface Type</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="resultsOnly" name="interfaceType" value="results">
+                            <label for="resultsOnly">Results Only</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="ordersResults" name="interfaceType" value="both">
+                            <label for="ordersResults">Orders and Results</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="labComments">Comments</label>
+                        <textarea id="labComments" name="labComments"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 6: Submitting Facility -->
+                <div class="form-section">
+                    <h3>Section 6: Submitting Facility</h3>
+                    <div id="facilitiesContainer">
+                        <div class="facility-group">
+                            <div class="form-group">
+                                <label for="facilityName1">Submitting Facility Name *</label>
+                                <input type="text" id="facilityName1" name="facilityName1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="facilityAddress1">Submitting Facility Address *</label>
+                                <textarea id="facilityAddress1" name="facilityAddress1" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="add-more-btn" onclick="addFacility()" id="addFacilityBtn">Add Another Facility Address</button>
+                    
+                    <div class="form-group">
+                        <label>Are all these addresses in Ventas under the same Practice Name?</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="ventasYes" name="ventasMatch" value="yes">
+                            <label for="ventasYes">Yes</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="ventasNo" name="ventasMatch" value="no">
+                            <label for="ventasNo">No</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="facilityComments">Comments</label>
+                        <textarea id="facilityComments" name="facilityComments"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 7: EMR Vendor Fee Schedule -->
+                <div class="form-section">
+                    <h3>Section 7: EMR Vendor Fee Schedule</h3>
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="oneTimeFee">One-time Implementation Fee</label>
+                                <input type="text" id="oneTimeFee" name="oneTimeFee" placeholder="$0.00">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="monthlyFee">Monthly Fee</label>
+                                <input type="text" id="monthlyFee" name="monthlyFee" placeholder="$0.00">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="annualFee">Annual Fee</label>
+                                <input type="text" id="annualFee" name="annualFee" placeholder="$0.00">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="feeComments">Comments</label>
+                                <textarea id="feeComments" name="feeComments"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Submit Request</button>
+                    <button type="button" class="btn btn-danger" onclick="showCancelConfirmation()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- View Interface Section -->
+        <div id="viewInterfaceSection" class="content-section hidden">
+            <h2>Submitted Interface Requests</h2>
+            <div id="interfaceList" class="interface-list">
+                <p>No interface requests submitted yet.</p>
+            </div>
+        </div>
+
+        <!-- Success Popup -->
+        <div id="successPopup" class="popup hidden">
+            <div class="popup-content">
+                <h3>Success!</h3>
+                <p>Your interface request has been submitted successfully.</p>
+                <div class="popup-buttons">
+                    <button class="btn btn-success" onclick="closeSuccessPopup()">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancel Confirmation Popup -->
+        <div id="cancelPopup" class="popup hidden">
+            <div class="popup-content">
+                <h3>Confirm Cancellation</h3>
+                <p>Are you sure you want to cancel? All unsaved changes will be lost.</p>
+                <div class="popup-buttons">
+                    <button class="btn btn-danger" onclick="confirmCancel()">Yes, Cancel</button>
+                    <button class="btn" onclick="closeCancelPopup()">No, Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let practiceCount = 1;
+        let facilityCount = 1;
+        let submittedRequests = [];
+
+        // Practice addresses mapping
+        const practiceAddresses = {
+            "Central Medical Center": [
+                "123 Main St, City, State 12345",
+                "456 Oak Ave, City, State 12346"
+            ],
+            "Westside Health Clinic": [
+                "789 West Blvd, City, State 12347",
+                "321 Pine St, City, State 12348"
+            ],
+            "Downtown Family Practice": [
+                "654 Downtown St, City, State 12349"
+            ]
+        };
+
+        // Initialize form with current date
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateRequested').value = today;
+        };
+
+        // Navigation functions
+        function showAddInterface() {
+            document.getElementById('addInterfaceSection').classList.remove('hidden');
+            document.getElementById('viewInterfaceSection').classList.add('hidden');
+        }
+
+        function showViewInterface() {
+            document.getElementById('addInterfaceSection').classList.add('hidden');
+            document.getElementById('viewInterfaceSection').classList.remove('hidden');
+            displaySubmittedRequests();
+        }
+
+        // Practice management
+        function populateAddress(practiceNumber) {
+            const practiceSelect = document.getElementById(`practiceName${practiceNumber}`);
+            const addressSelect = document.getElementById(`practiceAddress${practiceNumber}`);
+            const selectedPractice = practiceSelect.value;
+
+            addressSelect.innerHTML = '<option value="">Select Address</option>';
+            
+            if (selectedPractice && practiceAddresses[selectedPractice]) {
+                addressSelect.disabled = false;
+                practiceAddresses[selectedPractice].forEach(address => {
+                    const option = document.createElement('option');
+                    option.value = address;
+                    option.textContent = address;
+                    addressSelect.appendChild(option);
+                });
+            } else {
+                addressSelect.disabled = true;
+            }
+        }
+
+        function addPractice() {
+            if (practiceCount >= 3) return;
+            
+            practiceCount++;
+            const container = document.getElementById('practicesContainer');
+            const newPracticeGroup = document.createElement('div');
+            newPracticeGroup.className = 'practice-group';
+            newPracticeGroup.innerHTML = `
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="practiceName${practiceCount}">Practice Name ${practiceCount}</label>
+                            <select id="practiceName${practiceCount}" name="practiceName${practiceCount}" onchange="populateAddress(${practiceCount})">
+                                <option value="">Select Practice</option>
+                                <option value="Central Medical Center">Central Medical Center</option>
+                                <option value="Westside Health Clinic">Westside Health Clinic</option>
+                                <option value="Downtown Family Practice">Downtown Family Practice</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="practiceAddress${practiceCount}">Practice Address ${practiceCount}</label>
+                            <select id="practiceAddress${practiceCount}" name="practiceAddress${practiceCount}" disabled>
+                                <option value="">Select Practice First</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newPracticeGroup);
+
+            if (practiceCount >= 3) {
+                document.getElementById('addPracticeBtn').style.display = 'none';
+            }
+        }
+
+        function addFacility() {
+            if (facilityCount >= 3) return;
+            
+            facilityCount++;
+            const container = document.getElementById('facilitiesContainer');
+            const newFacilityGroup = document.createElement('div');
+            newFacilityGroup.className = 'facility-group';
+            newFacilityGroup.innerHTML = `
+                <div class="form-group">
+                    <label for="facilityName${facilityCount}">Submitting Facility Name ${facilityCount}</label>
+                    <input type="text" id="facilityName${facilityCount}" name="facilityName${facilityCount}">
+                </div>
+                <div class="form-group">
+                    <label for="facilityAddress${facilityCount}">Submitting Facility Address ${facilityCount}</label>
+                    <textarea id="facilityAddress${facilityCount}" name="facilityAddress${facilityCount}"></textarea>
+                </div>
+            `;
+            container.appendChild(newFacilityGroup);
+
+            if (facilityCount >= 3) {
+                document.getElementById('addFacilityBtn').style.display = 'none';
+            }
+        }
+
+        // Form submission
+        document.getElementById('interfaceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const requestData = {};
+            
+            for (let [key, value] of formData.entries()) {
+                requestData[key] = value;
+            }
+            
+            // Add timestamp
+            requestData.submittedAt = new Date().toLocaleString();
+            
+            // Store the request
+            submittedRequests.push(requestData);
+            
+            // Show success popup
+            document.getElementById('successPopup').classList.remove('hidden');
+        });
+
+        function closeSuccessPopup() {
+            document.getElementById('successPopup').classList.add('hidden');
+            // Reset form and return to view
+            document.getElementById('interfaceForm').reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateRequested').value = today;
+            showViewInterface();
+        }
+
+        // Cancel functionality
+        function showCancelConfirmation() {
+            document.getElementById('cancelPopup').classList.remove('hidden');
+        }
+
+        function confirmCancel() {
+            document.getElementById('interfaceForm').reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateRequested').value = today;
+            document.getElementById('cancelPopup').classList.add('hidden');
+            // Hide form sections
+            document.getElementById('addInterfaceSection').classList.add('hidden');
+            document.getElementById('viewInterfaceSection').classList.add('hidden');
+        }
+
+        function closeCancelPopup() {
+            document.getElementById('cancelPopup').classList.add('hidden');
+        }
+
+        // Display submitted requests
+        function displaySubmittedRequests() {
+            const listContainer = document.getElementById('interfaceList');
+            
+            if (submittedRequests.length === 0) {
+                listContainer.innerHTML = '<p>No interface requests submitted yet.</p>';
+                return;
+            }
+            
+            let html = '';
+            submittedRequests.forEach((request, index) => {
+                html += `
+                    <div class="interface-item">
+                        <h4>Request #${index + 1} - ${request.practiceName1 || 'Unknown Practice'}</h4>
+                        <p><strong>Date Requested:</strong> ${request.dateRequested}</p>
+                        <p><strong>Sales Rep:</strong> ${request.salesRep}</p>
+                        <p><strong>Client Contact:</strong> ${request.clientName} (${request.clientEmail})</p>
+                        <p><strong>EMR Name:</strong> ${request.emrName}</p>
+                        <p><strong>Submitted:</strong> ${request.submittedAt}</p>
+                    </div>
+                `;
+            });
+            
+            listContainer.innerHTML = html;
+        }
+
+        // Checkbox handling for single selection
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'genesisLabs') {
+                const checkboxes = document.querySelectorAll('input[name="genesisLabs"]');
+                checkboxes.forEach(cb => {
+                    if (cb !== e.target) cb.checked = false;
+                });
+            }
+            
+            if (e.target.name === 'interfaceType') {
+                const checkboxes = document.querySelectorAll('input[name="interfaceType"]');
+                checkboxes.forEach(cb => {
+                    if (cb !== e.target) cb.checked = false;
+                });
+            }
+            
+            if (e.target.name === 'ventasMatch') {
+                const checkboxes = document.querySelectorAll('input[name="ventasMatch"]');
+                checkboxes.forEach(cb => {
+                    if (cb !== e.target) cb.checked = false;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
